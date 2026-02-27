@@ -1,37 +1,53 @@
+# ----------------------
 # Python
+# ----------------------
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+*.pyc
 .Python
+
+# Virtual Environments
 venv/
 .venv/
 env/
-*.egg-info/
-dist/
+ENV/
+
+# Distribution / build
 build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
 
 # Logs & session data
 logs/
+*.log
 *.csv
 
 # Model weights (large binaries)
 models/*.pt
 *.pt
 *.onnx
-
-# Ultralytics cache
 runs/
 .ultralytics/
 
 # Streamlit
 .streamlit/secrets.toml
 
-# OS
-.DS_Store
-Thumbs.db
+# Environment variables
+.env
+.envrc
+
+# Jupyter
+.ipynb_checkpoints/
 
 # IDE
 .vscode/
 .idea/
 *.swp
+
+# OS
+.DS_Store
+Thumbs.db
