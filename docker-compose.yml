@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  proctor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: ai-interview-proctor:latest
+    container_name: ai_proctor
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+
+    # ── Webcam passthrough (Linux host) ──────────────────────────
+    # On Linux: uncomment the devices block below and the
+    # privileged flag to pass through /dev/video0
+    # devices:
+    #   - /dev/video0:/dev/video0
+    # privileged: true
+
+    # ── macOS / Windows: webcam requires host networking ─────────
+    # Uncomment network_mode and comment out ports above:
+    # network_mode: host
+
+    volumes:
+      # Persist session logs and screenshots on host
+      - ./logs:/app/logs
+      - ./models:/app/models
+
+    environment:
+      - PYTHONUNBUFFERED=1
+      - STREAMLIT_SERVER_HEADLESS=true
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  # ── Optional: Nginx reverse proxy for production deployments ───
+  # nginx:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "80:80"
+  #   volumes:
+  #     - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - proctor

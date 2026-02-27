@@ -1,0 +1,16 @@
+# Core CV
+opencv-python-headless==4.9.0.80
+mediapipe==0.10.11
+
+# Object Detection
+ultralytics==8.2.18
+
+# Web UI
+streamlit==1.35.0
+
+# Data
+pandas==2.2.2
+numpy==1.26.4
+
+# Utilities
+Pillow==10.3.0

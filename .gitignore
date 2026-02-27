@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Logs & session data
+logs/
+*.csv
+
+# Model weights (large binaries)
+models/*.pt
+*.pt
+*.onnx
+
+# Ultralytics cache
+runs/
+.ultralytics/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
