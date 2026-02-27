@@ -30,7 +30,7 @@
 
 ### 🚨 Alert Case
 <p align="center">
-  <img src="assets/Alert_case.png" width="800"/>
+  <img src="assets/Alert_Case.png" width="800"/>
 </p>
 
 ---
